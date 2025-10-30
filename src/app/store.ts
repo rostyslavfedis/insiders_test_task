@@ -1,10 +1,13 @@
 import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../features/auth/authSlice";
+import roomsReducer from "../features/rooms/roomSlice";
+import bookingsReducer from "../features/bookings/bookingSlice";
 
 export const store = configureStore({
     reducer: {
         auth: authReducer,
-        //  rooms, bookings і т.д.
+        rooms: roomsReducer,
+        bookings: bookingsReducer,
     },
 });
 

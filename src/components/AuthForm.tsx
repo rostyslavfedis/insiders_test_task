@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { TextField, Button, Box, Typography } from "@mui/material";
 
 interface AuthFormProps {
     onSubmit: (data: { name: string; email: string; password: string }) => void;
@@ -18,39 +19,48 @@ export const AuthForm = ({ onSubmit, isRegister = false }: AuthFormProps) => {
     };
 
     return (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-80 mx-auto mt-10">
+        <Box
+            component="form"
+            onSubmit={handleSubmit}
+            sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 2,
+                width: 300,
+                margin: "50px auto",
+                padding: 3,
+                boxShadow: 3,
+                borderRadius: 2,
+            }}
+        >
             {isRegister && (
-                <input
-                    type="text"
+                <TextField
+                    label="Name"
                     name="name"
-                    placeholder="Name"
-                    onChange={handleChange}
                     value={formData.name}
-                    className="border p-2 rounded"
+                    onChange={handleChange}
                     required
                 />
             )}
-            <input
-                type="email"
+            <TextField
+                label="Email"
                 name="email"
-                placeholder="Email"
-                onChange={handleChange}
                 value={formData.email}
-                className="border p-2 rounded"
-                required
-            />
-            <input
-                type="password"
-                name="password"
-                placeholder="Password"
                 onChange={handleChange}
-                value={formData.password}
-                className="border p-2 rounded"
+                type="email"
                 required
             />
-            <button type="submit" className="bg-blue-500 text-white p-2 rounded hover:bg-blue-600">
+            <TextField
+                label="Password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                type="password"
+                required
+            />
+            <Button type="submit" variant="contained" color="primary">
                 {isRegister ? "Sign Up" : "Login"}
-            </button>
-        </form>
+            </Button>
+        </Box>
     );
 };

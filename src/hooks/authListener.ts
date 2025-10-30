@@ -19,7 +19,6 @@ export const useAuthListener = () => {
                     })
                 );
             } else {
-
                 dispatch(setUser(null));
             }
         });

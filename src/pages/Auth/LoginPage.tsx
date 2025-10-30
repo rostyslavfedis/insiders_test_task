@@ -2,7 +2,7 @@ import {useAppDispatch, useAppSelector} from "../../hooks/reduxHooks";
 import {loginUser} from "../../features/auth/authThunk";
 import {AuthForm} from "../../components/AuthForm";
 import {useNavigate} from "react-router-dom";
-
+import { Typography, Box, Button } from "@mui/material";
 
 export const LoginPage = () => {
     const dispatch = useAppDispatch();
@@ -15,21 +15,23 @@ export const LoginPage = () => {
     const goToRegister = () => {
         navigate("/register"); // редірект на сторінку реєстрації
     };
+
+    navigate("/rooms");
     return (
-        <div>
-            <h2 className="text-center text-2xl font-semibold mt-8">Login</h2>
+        <Box textAlign="center">
+            <Typography variant="h4" sx={{ mt: 5 }}>
+                Login
+            </Typography>
             <AuthForm onSubmit={handleLogin} />
-            <p className="text-center mt-4">
+            {status === "loading" && <Typography>Loading...</Typography>}
+            {error && <Typography color="error">{error}</Typography>}
+
+            <Typography sx={{ mt: 2 }}>
                 Don't have an account?{" "}
-                <button
-                    onClick={goToRegister}
-                    className="text-blue-500 hover:underline font-medium"
-                >
+                <Button variant="text" onClick={goToRegister}>
                     Register
-                </button>
-            </p>
-            {status === "loading" && <p className="text-center">Loading...</p>}
-            {error && <p className="text-center text-red-500">{error}</p>}
-        </div>
+                </Button>
+            </Typography>
+        </Box>
     );
 };
